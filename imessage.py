@@ -35,13 +35,10 @@ CHATAPI_URL = os.getenv("CHATAPI_URL", "https://staging-chatapi.heyhun.com")
 PLATFORM = "imessage"  # Platform name for chat_channel_id generation
 # ----------------------------
 
-# pip install pytypedstream
-try:
-    import typedstream
-    from typedstream.stream import TypedStreamReader
-except Exception:
-    typedstream = None
-    TypedStreamReader = None
+
+import typedstream
+from typedstream.stream import TypedStreamReader
+
 
 class iMessageReader:
     def __init__(self, initial_fetch: int = 50, poll_interval: int = 5):
