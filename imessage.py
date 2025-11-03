@@ -29,7 +29,7 @@ INITIAL_FETCH = 50
 POLL_INTERVAL = 10  # seconds
 AUTOREPLY_TEXT = "this is a test message"
 TYPING_CPS = 6.0     # characters per second you want to simulate
-CHATAPI_URL = os.getenv("CHATAPI_URL", "https://staging-chatapi.heyhun.com")
+CHATAPI_URL = os.getenv("CHATAPI_URL", "https://live-chatapi.heyhun.com")
 
 # Global configuration - platform identifier
 PLATFORM = "imessage"  # Platform name for chat_channel_id generation
@@ -932,8 +932,8 @@ def _cleanup_typing_indicator(phone: str):
         print(f"[Cleanup-{phone}] ERROR: {e}")
 
 
-@app.post("/imessage/send_followup")
-async def send_followup(request: FollowUpRequest):
+@app.post("/imessage/send_message")
+async def send_message(request: FollowUpRequest):
     """
     Webhook endpoint to receive messages and send them via iMessage.
     Sends messages and removes the typing indicator "A".
